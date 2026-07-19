@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageBreadcrumbs from '../components/PageBreadcrumbs';
+import { MapPin, Phone, Mail, Clock, Building2, ArrowRight } from 'lucide-react';
+---
+<Layout title="Контакты" description="Контактная информация ООО «Сервер АйТи» — адрес, телефон, email.">
+  <section class="border-b-2 border-stone-900">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-8">
+      <PageBreadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Контакты' }]} client:load />
+      <h1 class="text-3xl md:text-4xl font-[800] tracking-tight text-foreground mt-4">Контакты</h1>
+    </div>
+  </section>
+
+  <section class="py-10 md:py-14">
+    <div class="max-w-4xl mx-auto px-4 md:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div class="space-y-8">
+          <div>
+            <h2 class="text-xl font-[800] text-foreground mb-6">ООО «Сервер АйТи»</h2>
+            <div class="space-y-5">
+              <div class="flex items-start gap-4">
+                <div class="text-accent shrink-0 mt-0.5">
+                  <MapPin className="size-5" client:load />
+                </div>
+                <div>
+                  <p class="font-bold text-foreground">Адрес</p>
+                  <p class="text-sm text-muted mt-0.5">г. Москва, Каширское шоссе, д. 3, к. 2, стр. 9<br/>БЦ «Сириус Парк»</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="text-accent shrink-0 mt-0.5">
+                  <Phone className="size-5" client:load />
+                </div>
+                <div>
+                  <p class="font-bold text-foreground">Телефон</p>
+                  <a href="tel:+74991123444" class="text-sm text-accent font-semibold hover:underline mt-0.5 inline-block">+7 (499) 11-23-444</a>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="text-accent shrink-0 mt-0.5">
+                  <Mail className="size-5" client:load />
+                </div>
+                <div>
+                  <p class="font-bold text-foreground">Email</p>
+                  <a href="mailto:it@server-it.ru" class="text-sm text-accent hover:underline mt-0.5 inline-block">it@server-it.ru</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-2 border-stone-900 p-5">
+            <div class="flex items-center gap-2.5 mb-3">
+              <Clock className="size-4 text-accent" client:load />
+              <h3 class="text-sm font-bold text-foreground">Режим работы</h3>
+            </div>
+            <div class="space-y-1 text-sm text-muted pl-6.5">
+              <p>Пн–Пт: 9:00 — 18:00</p>
+              <p>Сб–Вс: выходной</p>
+            </div>
+          </div>
+
+          <div class="border-2 border-stone-900 p-5">
+            <div class="flex items-center gap-2.5 mb-3">
+              <Building2 className="size-4 text-accent" client:load />
+              <h3 class="text-sm font-bold text-foreground">Условия работы</h3>
+            </div>
+            <div class="space-y-1.5 text-sm text-muted pl-6.5">
+              <p>Минимальная сумма заказа: <strong class="text-foreground">50 000 ₽</strong></p>
+              <p>Форма оплаты: безналичный расчёт</p>
+              <p>Работаем с юридическими лицами</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div class="aspect-[4/3] flex items-center justify-center bg-stone-100 border border-stone-200">
+            <div class="text-center text-muted">
+              <MapPin className="size-10 text-accent/40 mx-auto mb-3" client:load />
+              <p class="text-sm font-bold text-foreground">Каширское шоссе, д. 3, к. 2, стр. 9</p>
+              <p class="text-xs mt-1">БЦ «Сириус Парк»</p>
+            </div>
+          </div>
+
+          <div class="bg-stone-900 p-6 text-white">
+            <div class="text-center">
+              <p class="font-bold mb-2">Нужна консультация?</p>
+              <p class="text-sm text-stone-400 mb-4">Свяжитесь с нами любым удобным способом</p>
+              <a href="/request" class="inline-flex items-center justify-center gap-2 w-full px-6 py-3 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-red-700 transition-colors">
+                <Mail className="size-4" client:load />
+                Запросить КП
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CategoryCard from '../../components/CategoryCard';
+import PageBreadcrumbs from '../../components/PageBreadcrumbs';
+import { getCategories, getCategoryDetails, getCategorySlug } from '../../lib/data';
+
+const categories = getCategories();
+const categoryDetails = getCategoryDetails();
+
+const categoriesWithDetails = categories.map(cat => {
+  const slug = getCategorySlug(cat.url);
+  const detail = categoryDetails.find(d => d.slug.endsWith(slug));
+  return {
+    name: cat.name,
+    slug,
+    productCount: detail?.productCount || 0,
+    description: detail?.description || '',
+  };
+}).sort((a, b) => b.productCount - a.productCount);
+
+const totalProducts = categoriesWithDetails.reduce((sum, c) => sum + c.productCount, 0);
+---
+<Layout title="Каталог оборудования" description="Каталог серверного и сетевого оборудования — более 180 000 позиций от ведущих производителей.">
+  <section class="border-b-2 border-stone-900">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-8">
+      <PageBreadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Каталог' }]} client:load />
+      <h1 class="text-3xl md:text-4xl font-[800] tracking-tight text-foreground mt-4">Каталог оборудования</h1>
+      <p class="text-muted mt-2 text-sm">{categories.length} категорий, {totalProducts.toLocaleString('ru-RU')} товаров</p>
+    </div>
+  </section>
+
+  <section class="py-8 md:py-12">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0.5">
+        {categoriesWithDetails.map(cat => (
+          <CategoryCard
+            name={cat.name}
+            slug={cat.slug}
+            productCount={cat.productCount}
+            client:load
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

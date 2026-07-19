@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@layer base {
+  :root,
+  .light,
+  .default,
+  [data-theme="light"],
+  [data-theme="default"] {
+    --background: oklch(0.985 0.001 75);
+    --foreground: oklch(0.145 0.004 49);
+    --surface: oklch(1 0 0);
+    --surface-foreground: oklch(0.145 0.004 49);
+    --muted: oklch(0.553 0.013 58);
+    --accent: oklch(0.577 0.245 27.33);
+    --accent-foreground: oklch(1 0 0);
+    --border: oklch(0.91 0.004 75);
+    --separator: oklch(0.91 0.004 75);
+    --eclipse: oklch(0.216 0.006 56);
+    --snow: oklch(0.985 0.001 75);
+    --focus: oklch(0.577 0.245 27.33);
+    --link: oklch(0.577 0.245 27.33);
+    --default: oklch(0.94 0.003 75);
+    --default-foreground: oklch(0.145 0.004 49);
+    --success: oklch(0.7329 0.1935 150.81);
+    --success-foreground: oklch(0.145 0.004 49);
+    --danger: oklch(0.577 0.245 27.33);
+    --danger-foreground: oklch(1 0 0);
+  }
+}
+
+@theme inline {
+  --color-stone-950: #0c0a09;
+  --color-stone-900: #1c1917;
+  --color-stone-800: #292524;
+  --color-stone-500: #78716c;
+  --color-stone-300: #d6d3d1;
+  --color-stone-200: #e7e5e4;
+  --color-stone-100: #f5f5f4;
+  --color-stone-50: #fafaf9;
+  --color-red-600: #dc2626;
+  --color-red-50: #fef2f2;
+}

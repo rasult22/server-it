@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageBreadcrumbs from '../components/PageBreadcrumbs';
+import RequestForm from '../components/RequestForm';
+---
+<Layout title="Запросить коммерческое предложение" description="Отправьте запрос на коммерческое предложение — Server IT.">
+  <section class="border-b-2 border-stone-900">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-8">
+      <PageBreadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Запросить КП' }]} client:load />
+      <h1 class="text-3xl md:text-4xl font-[800] tracking-tight text-foreground mt-4">Запросить коммерческое предложение</h1>
+      <p class="text-muted mt-2 text-sm">Заполните форму, и мы подготовим для вас индивидуальное предложение</p>
+    </div>
+  </section>
+
+  <section class="py-8 md:py-12">
+    <div class="max-w-2xl mx-auto px-4 md:px-8">
+      <RequestForm client:load />
+    </div>
+  </section>
+</Layout>

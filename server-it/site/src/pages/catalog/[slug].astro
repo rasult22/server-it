@@ -1,0 +1,79 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProductCard from '../../components/ProductCard';
+import CategoryIcon from '../../components/CategoryIcon';
+import PageBreadcrumbs from '../../components/PageBreadcrumbs';
+import { getCategories, getCategoryDetails, getAllProducts, getCategorySlug } from '../../lib/data';
+
+export function getStaticPaths() {
+  const categories = getCategories();
+  const categoryDetails = getCategoryDetails();
+  const allProducts = getAllProducts();
+
+  return categories.map(cat => {
+    const slug = getCategorySlug(cat.url);
+    const detail = categoryDetails.find(d => d.slug.endsWith(slug));
+
+    const categoryProducts = allProducts.filter(p => {
+      const productCatSlug = p.url.split('/').filter(Boolean).slice(-2, -1)[0] || '';
+      return productCatSlug.includes(slug) || p.category.toLowerCase().replace(/\s+/g, '-').includes(slug);
+    }).slice(0, 48);
+
+    return {
+      params: { slug },
+      props: {
+        name: cat.name,
+        description: detail?.description || '',
+        productCount: detail?.productCount || 0,
+        products: categoryProducts,
+      },
+    };
+  });
+}
+
+const { slug } = Astro.params;
+const { name, description, productCount, products } = Astro.props;
+---
+<Layout title={name} description={description}>
+  <section class="border-b-2 border-stone-900">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-8">
+      <PageBreadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Каталог', href: '/catalog' }, { label: name }]} client:load />
+      <div class="flex items-center gap-4 mt-4">
+        <div class="size-11 flex items-center justify-center text-accent">
+          <CategoryIcon name={name} size={28} className="text-accent" />
+        </div>
+        <div>
+          <h1 class="text-3xl md:text-4xl font-[800] tracking-tight text-foreground">{name}</h1>
+          <p class="text-muted mt-1 text-sm">{productCount > 0 ? `${productCount.toLocaleString('ru-RU')} товаров` : ''}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 md:py-12">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      {products.length > 0 ? (
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {products.map(product => (
+            <ProductCard
+              title={product.title}
+              slug={product.slug}
+              manufacturer={product.manufacturer}
+              mainImage={product.mainImage}
+              inStock={product.inStock}
+              articul={product.articul}
+              client:load
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-16">
+          <p class="text-muted text-lg">Товары в этой категории загружаются...</p>
+          <a href="/request" class="inline-flex items-center gap-2 mt-4 px-6 py-3 rounded-lg bg-stone-900 text-white text-sm font-semibold hover:bg-stone-800 transition-colors">
+            Запросить информацию
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,174 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CategoryCard from '../components/CategoryCard';
+import ProductCard from '../components/ProductCard';
+import { getCategories, getCategoryDetails, getSampleProducts, getCategorySlug } from '../lib/data';
+import { Shield, Truck, Headphones, Wrench, ArrowRight, Mail, Phone } from 'lucide-react';
+
+const categories = getCategories();
+const categoryDetails = getCategoryDetails();
+const products = getSampleProducts(8);
+
+const categoriesWithDetails = categories.map(cat => {
+  const slug = getCategorySlug(cat.url);
+  const detail = categoryDetails.find(d => d.slug.endsWith(slug));
+  return {
+    name: cat.name,
+    slug,
+    productCount: detail?.productCount || 0,
+  };
+}).sort((a, b) => b.productCount - a.productCount);
+
+const stats = [
+  { value: '1 000+', label: 'Контрактов' },
+  { value: '200 000+', label: 'Товаров в каталоге' },
+  { value: '93%', label: 'Досрочных поставок' },
+  { value: '30+', label: 'Специалистов' },
+];
+
+const advantages = [
+  { title: 'Гарантия производителя', desc: 'Белый канал поставок, официальная гарантия на всё оборудование' },
+  { title: 'Доставка от 1 дня', desc: 'Собственный склад в Москве, доставка по всей России' },
+  { title: 'Техническая поддержка', desc: 'Квалифицированные инженеры помогут с выбором и настройкой' },
+  { title: 'Конфигурирование', desc: 'Подберём и соберём решение под ваши задачи' },
+];
+---
+<Layout title="Серверное и сетевое оборудование">
+  <!-- Hero — bold typography, asymmetric -->
+  <section class="border-b-2 border-stone-900">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-[3fr_2fr] gap-12 items-end">
+        <div>
+          <h1 class="text-5xl md:text-6xl lg:text-[72px] font-[900] leading-[0.95] tracking-[-3px] text-foreground">
+            IT-оборудование<br/>для <span class="text-accent">бизнеса</span>
+          </h1>
+        </div>
+        <div>
+          <p class="text-[17px] text-muted leading-relaxed mb-6">
+            200 000+ позиций от 65 производителей. Dell EMC, HPE, Cisco, Lenovo, Huawei. Серверы, СХД, сетевое оборудование. Поставки по всей России.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="/request" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-accent text-white text-[15px] font-semibold hover:bg-red-700 transition-colors">
+              Запросить КП
+            </a>
+            <a href="/catalog" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg border-2 border-stone-900 text-foreground text-[15px] font-semibold hover:bg-stone-900 hover:text-white transition-colors">
+              Каталог
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats strip -->
+  <section class="border-b-2 border-stone-900">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4">
+      {stats.map((s, i) => (
+        <div class={`px-4 md:px-8 py-7 ${i < 3 ? 'border-r-2 border-stone-900 hidden md:block' : ''} ${i < 2 ? 'border-r-2 border-stone-900 md:border-r-2' : ''}`}>
+          <div class="text-3xl md:text-4xl font-[900] tracking-tight">{s.value}</div>
+          <div class="text-[13px] text-muted mt-1 uppercase tracking-wider font-medium">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Categories — asymmetric two-column -->
+  <section class="py-14 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-10 md:gap-12">
+        <div>
+          <h2 class="text-[32px] font-[800] leading-tight tracking-tight">Каталог оборудования</h2>
+          <p class="text-sm text-muted leading-relaxed mt-3">21 категория серверного и сетевого оборудования от ведущих мировых производителей</p>
+          <a href="/catalog" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent mt-5 hover:underline">
+            Все категории <ArrowRight className="size-4" client:load />
+          </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-0.5">
+          {categoriesWithDetails.map(cat => (
+            <CategoryCard
+              name={cat.name}
+              slug={cat.slug}
+              productCount={cat.productCount}
+              client:load
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Sample -->
+  <section class="py-14 md:py-20 border-t-2 border-stone-900">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="flex items-end justify-between mb-10">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-[800] tracking-tight text-foreground">Оборудование</h2>
+          <p class="text-muted mt-2 text-sm">Серверы, СХД, сетевое оборудование и комплектующие</p>
+        </div>
+        <a href="/catalog" class="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+          Смотреть всё
+          <ArrowRight className="size-3.5" client:load />
+        </a>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {products.map(product => (
+          <ProductCard
+            title={product.title}
+            slug={product.slug}
+            manufacturer={product.manufacturer}
+            mainImage={product.mainImage}
+            inStock={product.inStock}
+            articul={product.articul}
+            client:load
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Advantages — dark strip -->
+  <section class="bg-stone-900 text-white py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+        {advantages.map(a => (
+          <div>
+            <div class="text-accent mb-4">
+              {a.title === 'Гарантия производителя' && <Shield className="size-7" client:load />}
+              {a.title === 'Доставка от 1 дня' && <Truck className="size-7" client:load />}
+              {a.title === 'Техническая поддержка' && <Headphones className="size-7" client:load />}
+              {a.title === 'Конфигурирование' && <Wrench className="size-7" client:load />}
+            </div>
+            <div class="text-base font-bold mb-2">{a.title}</div>
+            <div class="text-sm text-stone-400 leading-relaxed">{a.desc}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA — asymmetric -->
+  <section class="py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-[800] leading-tight tracking-tight">Нужна помощь<br/>с подбором?</h2>
+          <p class="text-base text-muted mt-3 leading-relaxed">Наши инженеры подготовят индивидуальное коммерческое предложение за 2 часа.</p>
+        </div>
+        <div class="flex flex-col gap-3">
+          <a href="/request" class="flex items-center justify-between px-7 py-4 rounded-lg bg-accent text-white text-base font-bold hover:bg-red-700 transition-colors">
+            <span>Оставить заявку</span>
+            <ArrowRight className="size-5" client:load />
+          </a>
+          <a href="tel:+74991123444" class="flex items-center justify-between px-7 py-4 rounded-lg bg-stone-900 text-white text-base font-bold hover:bg-stone-800 transition-colors">
+            <span>Позвонить</span>
+            <span class="font-normal text-sm text-stone-400">+7 (499) 11-23-444</span>
+          </a>
+          <a href="mailto:it@server-it.ru" class="flex items-center justify-between px-7 py-4 rounded-lg border-2 border-stone-200 text-foreground text-base font-bold hover:border-stone-900 transition-colors">
+            <span>Написать</span>
+            <span class="font-normal text-sm text-muted">it@server-it.ru</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

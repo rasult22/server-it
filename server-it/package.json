@@ -1,0 +1,24 @@
+{
+  "name": "server-it",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "scrape:sitemap": "node scraper/parse-sitemap.js",
+    "scrape:categories": "node scraper/parse-categories.js",
+    "scrape:content": "node scraper/parse-content.js",
+    "scrape:products": "node scraper/parse-products.js",
+    "scrape:products:sample": "node scraper/parse-products.js --max 100",
+    "scrape:all": "npm run scrape:sitemap && npm run scrape:categories && npm run scrape:content",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.18.1",
+    "cheerio": "^1.2.0",
+    "p-limit": "^3.1.0",
+    "xml2js": "^0.6.2"
+  }
+}

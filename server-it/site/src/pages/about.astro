@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageBreadcrumbs from '../components/PageBreadcrumbs';
+import { Shield, MessageSquare, Truck, UserCheck, ArrowRight, Mail } from 'lucide-react';
+---
+<Layout title="О компании" description="ООО «Сервер АйТи» — официальный поставщик серверного и сетевого оборудования в России и СНГ.">
+  <section class="border-b-2 border-stone-900">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-8">
+      <PageBreadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'О компании' }]} client:load />
+      <h1 class="text-3xl md:text-4xl font-[800] tracking-tight text-foreground mt-4">О компании</h1>
+    </div>
+  </section>
+
+  <section class="py-10 md:py-14">
+    <div class="max-w-4xl mx-auto px-4 md:px-8">
+      <p class="text-lg text-muted leading-relaxed mb-12">
+        <strong class="text-foreground font-[800]">ООО «Сервер АйТи»</strong> — официальный дилер ведущих мировых производителей серверного и сетевого оборудования. Мы работаем на рынке B2B, обеспечивая российские компании надёжными IT-решениями.
+      </p>
+
+      <!-- Stats strip -->
+      <div class="grid grid-cols-3 border-2 border-stone-900 rounded-none mb-14">
+        <div class="p-6 md:p-8 border-r-2 border-stone-900">
+          <div class="text-3xl md:text-4xl font-[900] tracking-tight">180 000+</div>
+          <div class="text-[13px] text-muted mt-1 uppercase tracking-wider font-medium">Позиций в каталоге</div>
+        </div>
+        <div class="p-6 md:p-8 border-r-2 border-stone-900">
+          <div class="text-3xl md:text-4xl font-[900] tracking-tight">65</div>
+          <div class="text-[13px] text-muted mt-1 uppercase tracking-wider font-medium">Производителей</div>
+        </div>
+        <div class="p-6 md:p-8">
+          <div class="text-3xl md:text-4xl font-[900] tracking-tight">21</div>
+          <div class="text-[13px] text-muted mt-1 uppercase tracking-wider font-medium">Категория</div>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-[800] tracking-tight text-foreground mb-6">Почему выбирают нас</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-0.5 mb-14">
+        <div class="p-6 bg-surface border border-stone-200">
+          <div class="flex items-start gap-4">
+            <div class="text-accent shrink-0">
+              <Shield className="size-6" client:load />
+            </div>
+            <div>
+              <h3 class="font-bold text-foreground mb-1.5">Официальный поставщик</h3>
+              <p class="text-sm text-muted leading-relaxed">Являемся авторизованным дилером ведущих производителей. Всё оборудование — оригинальное с полной гарантией.</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-6 bg-surface border border-stone-200">
+          <div class="flex items-start gap-4">
+            <div class="text-accent shrink-0">
+              <MessageSquare className="size-6" client:load />
+            </div>
+            <div>
+              <h3 class="font-bold text-foreground mb-1.5">Экспертные консультации</h3>
+              <p class="text-sm text-muted leading-relaxed">Наши специалисты помогут подобрать оптимальное решение и конфигурацию под задачи вашего бизнеса.</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-6 bg-surface border border-stone-200">
+          <div class="flex items-start gap-4">
+            <div class="text-accent shrink-0">
+              <Truck className="size-6" client:load />
+            </div>
+            <div>
+              <h3 class="font-bold text-foreground mb-1.5">Оперативная доставка</h3>
+              <p class="text-sm text-muted leading-relaxed">Доставляем оборудование по всей территории России и стран СНГ в кратчайшие сроки.</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-6 bg-surface border border-stone-200">
+          <div class="flex items-start gap-4">
+            <div class="text-accent shrink-0">
+              <UserCheck className="size-6" client:load />
+            </div>
+            <div>
+              <h3 class="font-bold text-foreground mb-1.5">Индивидуальный подход</h3>
+              <p class="text-sm text-muted leading-relaxed">Подготовим персональное коммерческое предложение с оптимальными условиями для вашей компании.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="bg-stone-900 p-8 md:p-12 text-white">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <h2 class="text-xl md:text-2xl font-[800]">Готовы к сотрудничеству?</h2>
+            <p class="text-stone-400 mt-2 text-sm">Отправьте запрос на коммерческое предложение, и мы свяжемся с вами в ближайшее время</p>
+          </div>
+          <a href="/request" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-accent text-white text-[15px] font-semibold hover:bg-red-700 transition-colors shrink-0">
+            <Mail className="size-4" client:load />
+            Запросить КП
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
